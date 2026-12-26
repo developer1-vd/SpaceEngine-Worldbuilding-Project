@@ -8,7 +8,11 @@ M31's centre, out in its halo, beyond the visible disk. Search `M31` (F3) to see
 Null                      8 M☉ Kerr black hole + accretion disk and jets
 ├── Test1                 earth-like world · 3D animated ocean · procedural land
 │   │                     procedural rings · procedural clouds · atmosphere · life
-│   └── TestAsteroid      Ganymede-sized moon (2634 km radius), cratered & grooved
+│   ├── TestAsteroid      Ganymede-sized moon (2634 km radius), cratered & grooved
+│   ├── TestAsteroid2     18 km rubble moon just outside the rings (38,000 km)
+│   ├── TestAsteroid3     310 km dark ice-rock moon (62,000 km)
+│   ├── TestAsteroid4     1150 km bright icy moon with a cracked crust (105,000 km)
+│   └── TestAsteroid5     9 km captured asteroid, retrograde orbit (520,000 km)
 └── Test2                 brown dwarf (~40 Jupiter masses) · procedural rings
     │                     banded procedural storm clouds
     ├── TestEarth1        ┐

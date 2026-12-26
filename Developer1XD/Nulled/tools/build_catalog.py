@@ -262,7 +262,8 @@ def main():
 //
 //  Null (black hole, accretion disk)
 //   |- Test1         earth-like world, 3D ocean, rings, clouds
-//   |   '- TestAsteroid   Ganymede-sized moon
+//   |   |- TestAsteroid   Ganymede-sized moon
+//   |   '- TestAsteroid2 ... TestAsteroid5   smaller moons (one retrograde)
 //   '- Test2         brown dwarf, rings, banded clouds
 //       '- TestEarth1 ... TestEarth12   Earth-sized moons
 // ============================================================================
@@ -314,6 +315,56 @@ def main():
     out.append(body("Moon", "TestAsteroid", "Test1", "Selena", 0.0248, 2634,
                     orbit_km(240000, 0.01, 2.0, t1_mass * M_EARTH, 40.0), extra, 0, 0.2)
                .replace("RotationPeriod  0             // hours", "TidalLocked     true"))
+
+    # More moons of Test1 (fully procedural). All orbit outside the rings (21,000 km) and
+    # the Roche limit (~23,000 km for icy bodies), and inside Test1's Hill sphere
+    # (~860,000 km; prograde moons stay well inside half of it, the retrograde one
+    # sits farther out where retrograde orbits remain stable).
+    #   name, class, mass (Earth), radius km, a km, ecc, incl, tidally locked, style
+    test1_moons = [
+        ("TestAsteroid2", "Asteroid", 2.0e-9, 18, 38000, 0.004, 0.3, False,
+         "rubble-pile shepherd just outside the rings"),
+        ("TestAsteroid3", "Selena", 6.5e-5, 310, 62000, 0.006, 0.8, True,
+         "dark, battered ice-rock moon"),
+        ("TestAsteroid4", "Selena", 0.0082, 1150, 105000, 0.009, 0.5, True,
+         "bright icy moon with a cracked crust"),
+        ("TestAsteroid5", "Asteroid", 4.0e-10, 9, 520000, 0.21, 152.0, False,
+         "captured asteroid on a retrograde orbit"),
+    ]
+    for i, (name, cls, mass, radius, a_km, ecc, inc, locked, desc) in enumerate(test1_moons):
+        r = random.Random(500 + i)
+        icy = cls == "Selena"
+        extra = f"""
+	AlbedoBond      {0.45 if name == "TestAsteroid4" else 0.08 if not icy else 0.15:.2f}
+	AlbedoGeom      {0.60 if name == "TestAsteroid4" else 0.12 if not icy else 0.22:.2f}
+	NoOcean         true
+	Surface                                // procedural: {desc}
+	{{
+		SurfStyle       {r.uniform(0, 1):.3f}
+		Randomize       {vec([r.uniform(-1, 1) for _ in range(3)])}
+		detailScale     {max(500, radius * 10)}
+		mainFreq        {r.uniform(1.2, 2.2):.2f}
+		craterMagn      {0.25 if name == "TestAsteroid4" else 0.6:.2f}
+		craterFreq      {r.uniform(25, 50):.1f}
+		craterDensity   {0.3 if name == "TestAsteroid4" else 0.8:.2f}
+		craterOctaves   8
+		cracksMagn      {0.15 if name == "TestAsteroid4" else 0.03:.2f}
+		cracksFreq      {r.uniform(0.6, 1.2):.2f}
+		cracksOctaves   4
+		canyonsMagn     {0.06 if icy else 0.02:.2f}
+		canyonsFreq     80
+		montesMagn      {0.1 if icy else 0.35:.2f}
+		hillsMagn       {0.1 if icy else 0.25:.2f}
+		erosion         0.05
+		snowLevel       {0.3 if name == "TestAsteroid4" else 0.95:.2f}
+	}}"""
+        rot = 0 if locked else round(r.uniform(4, 14), 2)
+        moon = body("Moon", name, "Test1", cls, mass, radius,
+                    orbit_km(a_km, ecc, inc, t1_mass * M_EARTH, r.uniform(0, 360)), extra,
+                    rot, round(r.uniform(0, 30), 1))
+        if locked:
+            moon = moon.replace("RotationPeriod  0             // hours", "TidalLocked     true")
+        out.append(moon)
 
     # ---------------- Test2: brown dwarf ----------------
     t2_mass, t2_radius = 12700, 64500        # ~40 Jupiter masses, ~0.9 R_Jupiter

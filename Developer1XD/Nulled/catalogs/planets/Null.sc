@@ -5,7 +5,8 @@
 //
 //  Null (black hole, accretion disk)
 //   |- Test1         earth-like world, 3D ocean, rings, clouds
-//   |   '- TestAsteroid   Ganymede-sized moon
+//   |   |- TestAsteroid   Ganymede-sized moon
+//   |   '- TestAsteroid2 ... TestAsteroid5   smaller moons (one retrograde)
 //   '- Test2         brown dwarf, rings, banded clouds
 //       '- TestEarth1 ... TestEarth12   Earth-sized moons
 // ============================================================================
@@ -237,6 +238,182 @@ Moon "TestAsteroid"
 		Eccentricity    0.01
 		Inclination     2.0
 		MeanAnomaly     40.0
+	}
+}
+
+Moon "TestAsteroid2"
+{
+	ParentBody      "Test1"
+	Class           "Asteroid"
+	Mass            2e-09        // Earth masses
+	Radius          18         // km
+	RotationPeriod  7.39             // hours
+	Obliquity       23.7
+
+	AlbedoBond      0.08
+	AlbedoGeom      0.12
+	NoOcean         true
+	Surface                                // procedural: rubble-pile shepherd just outside the rings
+	{
+		SurfStyle       0.797
+		Randomize       (0.899, 0.157, -0.489)
+		detailScale     500
+		mainFreq        1.96
+		craterMagn      0.60
+		craterFreq      34.4
+		craterDensity   0.80
+		craterOctaves   8
+		cracksMagn      0.03
+		cracksFreq      1.08
+		cracksOctaves   4
+		canyonsMagn     0.02
+		canyonsFreq     80
+		montesMagn      0.35
+		hillsMagn       0.25
+		erosion         0.05
+		snowLevel       0.95
+	}
+
+	Orbit
+	{
+		RefPlane        "Equator"
+		SemiMajorAxis   0.00025401   // AU (38,000 km)
+		Period          0.0021785   // years (0.80 days)
+		Eccentricity    0.004
+		Inclination     0.3
+		MeanAnomaly     205.5
+	}
+}
+
+Moon "TestAsteroid3"
+{
+	ParentBody      "Test1"
+	Class           "Selena"
+	Mass            6.5e-05        // Earth masses
+	Radius          310         // km
+	TidalLocked     true
+	Obliquity       28.4
+
+	AlbedoBond      0.15
+	AlbedoGeom      0.22
+	NoOcean         true
+	Surface                                // procedural: dark, battered ice-rock moon
+	{
+		SurfStyle       0.639
+		Randomize       (0.257, -0.518, 0.614)
+		detailScale     3100
+		mainFreq        1.54
+		craterMagn      0.60
+		craterFreq      34.1
+		craterDensity   0.80
+		craterOctaves   8
+		cracksMagn      0.03
+		cracksFreq      1.03
+		cracksOctaves   4
+		canyonsMagn     0.06
+		canyonsFreq     80
+		montesMagn      0.10
+		hillsMagn       0.10
+		erosion         0.05
+		snowLevel       0.95
+	}
+
+	Orbit
+	{
+		RefPlane        "Equator"
+		SemiMajorAxis   0.00041444   // AU (62,000 km)
+		Period          0.0045401   // years (1.66 days)
+		Eccentricity    0.006
+		Inclination     0.8
+		MeanAnomaly     126.6
+	}
+}
+
+Moon "TestAsteroid4"
+{
+	ParentBody      "Test1"
+	Class           "Selena"
+	Mass            0.0082        // Earth masses
+	Radius          1150         // km
+	TidalLocked     true
+	Obliquity       1.2
+
+	AlbedoBond      0.45
+	AlbedoGeom      0.60
+	NoOcean         true
+	Surface                                // procedural: bright icy moon with a cracked crust
+	{
+		SurfStyle       0.506
+		Randomize       (-0.663, -0.296, 0.614)
+		detailScale     11500
+		mainFreq        1.90
+		craterMagn      0.25
+		craterFreq      29.2
+		craterDensity   0.30
+		craterOctaves   8
+		cracksMagn      0.15
+		cracksFreq      1.13
+		cracksOctaves   4
+		canyonsMagn     0.06
+		canyonsFreq     80
+		montesMagn      0.10
+		hillsMagn       0.10
+		erosion         0.05
+		snowLevel       0.30
+	}
+
+	Orbit
+	{
+		RefPlane        "Equator"
+		SemiMajorAxis   0.00070187   // AU (105,000 km)
+		Period          0.0100059   // years (3.65 days)
+		Eccentricity    0.009
+		Inclination     0.5
+		MeanAnomaly     310.0
+	}
+}
+
+Moon "TestAsteroid5"
+{
+	ParentBody      "Test1"
+	Class           "Asteroid"
+	Mass            4e-10        // Earth masses
+	Radius          9         // km
+	RotationPeriod  11.0             // hours
+	Obliquity       1.0
+
+	AlbedoBond      0.08
+	AlbedoGeom      0.12
+	NoOcean         true
+	Surface                                // procedural: captured asteroid on a retrograde orbit
+	{
+		SurfStyle       0.171
+		Randomize       (-0.292, -0.616, -0.378)
+		detailScale     500
+		mainFreq        2.09
+		craterMagn      0.60
+		craterFreq      25.5
+		craterDensity   0.80
+		craterOctaves   8
+		cracksMagn      0.03
+		cracksFreq      1.07
+		cracksOctaves   4
+		canyonsMagn     0.02
+		canyonsFreq     80
+		montesMagn      0.35
+		hillsMagn       0.25
+		erosion         0.05
+		snowLevel       0.95
+	}
+
+	Orbit
+	{
+		RefPlane        "Equator"
+		SemiMajorAxis   0.00347594   // AU (520,000 km)
+		Period          0.1102755   // years (40.28 days)
+		Eccentricity    0.21
+		Inclination     152.0
+		MeanAnomaly     10.4
 	}
 }
 
